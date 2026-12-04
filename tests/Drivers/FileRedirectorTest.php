@@ -2,11 +2,12 @@
 
 namespace SiroDiaz\Redirection\Tests\Drivers;
 
+use PHPUnit\Framework\Attributes\Test;
 use SiroDiaz\Redirection\Tests\TestCase;
 
 class FileRedirectorTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function it_inserts_a_path_redirection_and_redirects_a_request_with_default_status_code(): void
     {
         $this->app['config']->set('redirection.driver', 'config');
@@ -17,7 +18,7 @@ class FileRedirectorTest extends TestCase
         $this->get('old-url')->assertRedirect('new/url');
     }
 
-    /** @test */
+    #[Test]
     public function it_inserts_a_path_redirection_and_redirects_a_request_with_case_sensitive_matching(): void
     {
         $this->app['config']->set('redirection.driver', 'config');
@@ -29,7 +30,7 @@ class FileRedirectorTest extends TestCase
         $this->get('old-URL')->assertNotFound();
     }
 
-    /** @test */
+    #[Test]
     public function it_inserts_a_path_redirection_and_redirects_a_request_with_case_insensitive_matching(): void
     {
         $this->app['config']->set('redirection.driver', 'config');
@@ -41,7 +42,7 @@ class FileRedirectorTest extends TestCase
         $this->get('OLD-URL')->assertRedirect('new/url');
     }
 
-    /** @test */
+    #[Test]
     public function it_inserts_a_path_redirection_and_redirects_a_request_with_a_custom_status_code(): void
     {
         $this->app['config']->set('redirection.driver', 'config');

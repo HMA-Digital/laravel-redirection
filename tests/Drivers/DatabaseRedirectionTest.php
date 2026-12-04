@@ -2,13 +2,14 @@
 
 namespace SiroDiaz\Redirection\Tests\Drivers;
 
+use PHPUnit\Framework\Attributes\Test;
 use SiroDiaz\Redirection\Exceptions\RedirectionException;
 use SiroDiaz\Redirection\Models\Redirection;
 use SiroDiaz\Redirection\Tests\TestCase;
 
 class DatabaseRedirectionTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function it_redirects_a_request(): void
     {
         $this->app['config']->set('redirection.driver', 'database');
@@ -22,7 +23,7 @@ class DatabaseRedirectionTest extends TestCase
             ->assertRedirect('new/url');
     }
 
-    /** @test */
+    #[Test]
     public function it_doesnt_redirect_case_sensitive_requests(): void
     {
         $this->app['config']->set('redirection.driver', 'database');
@@ -37,7 +38,7 @@ class DatabaseRedirectionTest extends TestCase
             ->assertNotFound();
     }
 
-    /** @test */
+    #[Test]
     public function it_does_redirect_case_insensitive_requests(): void
     {
         $this->app['config']->set('redirection.driver', 'database');
@@ -52,7 +53,7 @@ class DatabaseRedirectionTest extends TestCase
             ->assertRedirect('new/url');
     }
 
-    /** @test */
+    #[Test]
     public function it_redirects_nested_requests(): void
     {
         $this->app['config']->set('redirection.driver', 'database');
@@ -105,7 +106,7 @@ class DatabaseRedirectionTest extends TestCase
         $response->assertRedirect('1');
     }
 
-    /** @test */
+    #[Test]
     public function it_guards_against_creating_redirect_loops(): void
     {
         $this->app['config']->set('redirection.driver', 'database');
